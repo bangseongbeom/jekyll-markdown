@@ -1,28 +1,55 @@
 # jekyll-markdown
 
-TODO: Delete this and the text below, and describe your gem
+A Jekyll plugin that publishes the Markdown source of each page next to its HTML.
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/jekyll-markdown.rb`. To experiment with that code, run `bin/console` for an interactive prompt.
+Copies the source of every Markdown page, post and collection document into the built site next to its HTML, such as `/about.md` beside `/about.html`, and exposes that URL to Liquid as `page.markdown_url`.
 
 ## Installation
 
-TODO: Replace `UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG` with your gem name right after releasing it to RubyGems.org. Please do not do it earlier due to security reasons. Alternatively, replace this section with instructions to install your gem from git if you don't plan to release to RubyGems.org.
+Add the gem to your site's `Gemfile`:
 
-Install the gem and add to the application's Gemfile by executing:
-
-```bash
-bundle add UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+```ruby
+group :jekyll_plugins do
+  gem "jekyll-markdown", github: "bangseongbeom/jekyll-markdown"
+end
 ```
 
-If bundler is not being used to manage dependencies, install the gem by executing:
+Then add it to the plugins in your site's `_config.yml`:
 
-```bash
-gem install UPDATE_WITH_YOUR_GEM_NAME_IMMEDIATELY_AFTER_RELEASE_TO_RUBYGEMS_ORG
+```yaml
+plugins:
+  - jekyll-markdown
 ```
 
 ## Usage
 
-TODO: Write usage instructions here
+Build your site as usual. There is nothing to configure. Each Markdown file gets a copy whose URL follows the page's:
+
+| Page URL                | Markdown URL           |
+| ----------------------- | ---------------------- |
+| `/about.html`           | `/about.md`            |
+| `/1970/01/01/post.html` | `/1970/01/01/post.md`  |
+| `/1970/01/01/post`      | `/1970/01/01/post.md`  |
+| `/about/`               | `/about/index.md`      |
+
+The copy is the source file byte for byte, front matter included. Any extension listed in `markdown_ext` counts as Markdown, but the copy is always served as `.md`.
+
+To link to it from a layout, use `page.markdown_url`. Like `page.url`, it does not include `baseurl`, so pass it through `relative_url` or `absolute_url`:
+
+```liquid
+{% if page.markdown_url %}
+  <link rel="alternate" type="text/markdown" href="{{ page.markdown_url | relative_url }}">
+  <a href="{{ page.markdown_url | relative_url }}">View as Markdown</a>
+{% endif %}
+```
+
+`page.markdown_url` is not set, and no copy is made, for:
+
+- pages that are not Markdown, such as `.html` files;
+- documents in collections with `output: false`;
+- pages that other plugins generate without a source file.
+
+jekyll-markdown runs after [jekyll-relative-links](https://github.com/benbalter/jekyll-relative-links), so links in your HTML pages still point to HTML pages, while the Markdown copies keep their links as written.
 
 ## Development
 
