@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-require_relative "lib/jekyll/markdown/version"
+require_relative "lib/jekyll-markdown/version"
 
 Gem::Specification.new do |spec|
   spec.name = "jekyll-markdown"
-  spec.version = Jekyll::Markdown::VERSION
+  spec.version = JekyllMarkdown::VERSION
   spec.authors = ["방성범 (Bang Seongbeom)"]
   spec.email = ["bangseongbeom@gmail.com"]
 
