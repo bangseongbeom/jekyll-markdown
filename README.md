@@ -10,7 +10,7 @@ Add the gem to your site's `Gemfile`:
 
 ```ruby
 group :jekyll_plugins do
-  gem "jekyll-markdown", github: "bangseongbeom/jekyll-markdown"
+  gem "jekyll-markdown"
 end
 ```
 
