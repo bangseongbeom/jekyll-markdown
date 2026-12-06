@@ -34,11 +34,20 @@ Build your site as usual. There is nothing to configure. Each Markdown file gets
 
 The copy is the source file byte for byte, front matter included. Any extension listed in `markdown_ext` counts as Markdown, but the copy is always served as `.md`.
 
-To link to it from a layout, use `page.markdown_url`. Like `page.url`, it does not include `baseurl`, so pass it through `relative_url` or `absolute_url`:
+To link to it from a layout, use `page.markdown_url`. Like `page.url`, it does not include `baseurl`, so pass it through `relative_url` or `absolute_url`.
+
+To add a link to the `<head>`:
 
 ```liquid
 {% if page.markdown_url %}
   <link rel="alternate" type="text/markdown" href="{{ page.markdown_url | relative_url }}">
+{% endif %}
+```
+
+To show a link on the page:
+
+```liquid
+{% if page.markdown_url %}
   <a href="{{ page.markdown_url | relative_url }}">View as Markdown</a>
 {% endif %}
 ```
