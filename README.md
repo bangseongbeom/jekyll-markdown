@@ -1,5 +1,9 @@
 # jekyll-markdown
 
+[![Ruby](https://github.com/bangseongbeom/jekyll-markdown/actions/workflows/main.yml/badge.svg)](https://github.com/bangseongbeom/jekyll-markdown/actions/workflows/main.yml)
+[![Ruby Code Style](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://github.com/standardrb/standard)
+[![Gem Version](https://badge.fury.io/rb/jekyll-markdown.svg)](https://badge.fury.io/rb/jekyll-markdown)
+
 A Jekyll plugin that publishes the Markdown source of each page next to its HTML.
 
 Copies the source of every Markdown page, post and collection document into the built site next to its HTML, such as `/about.md` beside `/about.html`, and exposes that URL to Liquid as `page.markdown_url`.
