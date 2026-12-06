@@ -1,4 +1,4 @@
-# jekyll-markdown
+# Jekyll Markdown plugin
 
 [![Ruby](https://github.com/bangseongbeom/jekyll-markdown/actions/workflows/main.yml/badge.svg)](https://github.com/bangseongbeom/jekyll-markdown/actions/workflows/main.yml)
 [![Ruby Code Style](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://github.com/standardrb/standard)
