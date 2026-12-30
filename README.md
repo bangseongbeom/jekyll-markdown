@@ -58,9 +58,9 @@ To show a link on the page:
 
 `page.markdown_url` is not set, and no copy is made, for:
 
-- pages that are not Markdown, such as `.html` files;
-- documents in collections with `output: false`;
-- pages that other plugins generate without a source file.
+- Pages that are not Markdown, such as `.html` files
+- Documents in collections with `output: false`
+- Pages that other plugins generate without a source file
 
 Jekyll Markdown runs after [Jekyll Relative Links](https://github.com/benbalter/jekyll-relative-links), so links in your HTML pages still point to HTML pages, while the Markdown copies keep their links as written.
 
