@@ -62,7 +62,7 @@ To show a link on the page:
 - documents in collections with `output: false`;
 - pages that other plugins generate without a source file.
 
-jekyll-markdown runs after [jekyll-relative-links](https://github.com/benbalter/jekyll-relative-links), so links in your HTML pages still point to HTML pages, while the Markdown copies keep their links as written.
+Jekyll Markdown runs after [Jekyll Relative Links](https://github.com/benbalter/jekyll-relative-links), so links in your HTML pages still point to HTML pages, while the Markdown copies keep their links as written.
 
 ## Development
 
@@ -80,4 +80,4 @@ The gem is available as open source under the terms of the [MIT License](https:/
 
 ## Code of Conduct
 
-Everyone interacting in the jekyll-markdown project's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/bangseongbeom/jekyll-markdown/blob/main/CODE_OF_CONDUCT.md).
+Everyone interacting in the Jekyll Markdown plugin's codebases, issue trackers, chat rooms and mailing lists is expected to follow the [code of conduct](https://github.com/bangseongbeom/jekyll-markdown/blob/main/CODE_OF_CONDUCT.md).
